@@ -6,6 +6,7 @@ import Layout from './components/Layout';
 import SupportBot from './components/SupportBot';
 import { isAlumniFullyVerified, hasCompleteStudentProfile } from './utils/accessControl';
 import GlobalBanners from './components/GlobalBanners';
+import CustomCursor from './components/CustomCursor';
 
 // Lazy load all non-critical pages for massive performance boost
 const Login = lazy(() => import('./pages/Login'));
@@ -22,6 +23,9 @@ const Analytics = lazy(() => import('./pages/Analytics'));
 const Pricing = lazy(() => import('./pages/Pricing'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
+const Developer = lazy(() => import('./pages/Developer'));
+const Preview = lazy(() => import('./pages/Preview'));
+const About = lazy(() => import('./pages/About'));
 const Planner = lazy(() => import('./pages/Planner'));
 const Jobs = lazy(() => import('./pages/Jobs'));
 const Hackathons = lazy(() => import('./pages/Hackathons'));
@@ -113,6 +117,9 @@ export default function App() {
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/privacy" element={<PrivacyPolicy />} />
         <Route path="/terms" element={<TermsOfService />} />
+        <Route path="/developer" element={<Developer />} />
+        <Route path="/preview" element={<Preview />} />
+        <Route path="/about" element={<About />} />
 
         {/* Protected Routes */}
         <Route element={<PrivateRoutes />}>
@@ -160,6 +167,7 @@ export default function App() {
       </Suspense>
       <SupportBot />
       <GlobalBanners />
+      <CustomCursor />
     </>
   );
 }

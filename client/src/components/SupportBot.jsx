@@ -29,7 +29,7 @@ const createGuestSession = () => ({
 
 const SupportBot = () => {
     const location = useLocation();
-    if (location.pathname === '/chat') return null;
+    if (['/chat', '/about', '/preview', '/developer'].includes(location.pathname)) return null;
 
     const [isOpen, setIsOpen] = useState(false);
     const [messages, setMessages] = useState([]);

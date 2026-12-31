@@ -8,15 +8,12 @@ const formatStat = (value) => {
   return `${num.toLocaleString('en-IN')}${num > 0 ? '+' : ''}`;
 };
 
-const StatCard = ({ icon: Icon, label, value }) => (
-  <div className="rounded-2xl border border-slate-200/80 bg-slate-900/90 px-6 py-5 text-center shadow-xl backdrop-blur-md dark:border-white/10">
-    <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
-      <Icon size={20} />
-    </div>
-    <p className="text-3xl font-black tracking-tight text-white md:text-4xl">{formatStat(value)}</p>
-    <p className="mt-1 text-sm font-medium text-slate-400">{label}</p>
-  </div>
-);
+const itemsMeta = [
+  { key: 'students', label: 'Students', icon: Users, color: 'text-blue-600 dark:text-sky-400', bg: 'bg-blue-500/10 ring-blue-500/20' },
+  { key: 'documents', label: 'Documents', icon: FileText, color: 'text-violet-600 dark:text-violet-400', bg: 'bg-violet-500/10 ring-violet-500/20' },
+  { key: 'alumni', label: 'Verified Alumni', icon: GraduationCap, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-500/10 ring-emerald-500/20' },
+  { key: 'interviews', label: 'Mock Interviews', icon: Mic, color: 'text-amber-600 dark:text-amber-400', bg: 'bg-amber-500/10 ring-amber-500/20' },
+];
 
 const HeroLiveStats = () => {
   const [stats, setStats] = useState({
@@ -45,12 +42,33 @@ const HeroLiveStats = () => {
   }, []);
 
   return (
-    <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-4 md:gap-5">
-      <StatCard icon={Users} label="Students" value={stats.students} delay={0.1} />
-      <StatCard icon={FileText} label="Documents" value={stats.documents} delay={0.2} />
-      <StatCard icon={GraduationCap} label="Verified Alumni" value={stats.alumni} delay={0.3} />
-      <StatCard icon={Mic} label="Mock Interviews" value={stats.interviews} delay={0.4} />
-    </div>
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      className="relative mx-auto w-full max-w-3xl rounded-full p-[1px] bg-gradient-to-r from-sky-400/40 via-indigo-400/35 to-amber-300/40 shadow-2xl shadow-slate-900/20 dark:shadow-black/60"
+    >
+      <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-slate-200/70 dark:divide-white/10 rounded-full bg-white/85 dark:bg-[#0b132b]/85 backdrop-blur-2xl overflow-hidden px-2 py-2.5">
+        {itemsMeta.map(({ key, label, icon: Icon, color, bg }) => (
+          <div
+            key={key}
+            className="group flex items-center justify-center gap-2.5 px-3 py-1.5 hover:bg-white/60 dark:hover:bg-white/5 rounded-full transition-colors"
+          >
+            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ring-1 transition-transform duration-300 group-hover:scale-110 ${bg} ${color}`}>
+              <Icon size={16} strokeWidth={2.2} />
+            </div>
+            <div className="text-left min-w-0">
+              <p className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">
+                {formatStat(stats[key])}
+              </p>
+              <p className="mt-0.5 text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
+                {label}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </motion.div>
   );
 };
 
